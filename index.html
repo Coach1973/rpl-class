@@ -882,9 +882,15 @@ $("#buyForm").addEventListener("submit", async e => {
     const d = await postJSON("/api/rpl/apply", body);
     if (!d.ok) { err.textContent = d.error || "送出失敗，請稍後再試"; return; }
     if (d.already) { buyDlg.close(); $("#lEmail").value = body.email; openLogin(); return; }
-    if (d.pay_url) { location.href = d.pay_url; return; }
     $("#buyFields").hidden = true;
     const done = $("#buyDone"); done.hidden = false;
+    if (d.pay_url) {
+      done.innerHTML = `<div class="ok-box"><b>登記完成，請按下方按鈕完成付款（1,680 元）。</b></div>
+        <p style="text-align:center;margin:16px 0 8px"><a class="btn btn-primary" href="${d.pay_url}" target="_blank" rel="noopener">前往付款</a></p>
+        <p style="text-align:center;margin:14px 0 8px"><b>完款請至官方LINE聯繫課服小編確認開通</b></p>
+        <p style="text-align:center;margin:0 0 6px"><a class="btn" href="https://lin.ee/VQ5M7Ns" target="_blank" rel="noopener" style="background:#06c755;color:#fff;border-color:#06c755">官方LINE</a></p>`;
+      return;
+    }
     done.innerHTML = `<div class="ok-box"><b>已收到你的購課登記！</b><br>我們會在 1 個工作天內用電話或 Email 聯絡你完成付款，確認收款後寄出開通信。<br>想更快開始，也可以直接來電 <a href="tel:0911494605">0911-494-605</a>。</div>`;
   } catch (_) { err.textContent = "網路連線不穩，請稍後再試"; }
   finally { btn.disabled = false; btn.textContent = "下一步：前往付款"; }
@@ -1034,5 +1040,6 @@ if (COURSE.saleEndsAt) {
   requestAnimationFrame(draw);
 })();
 </script>
+<script async src="https://event.bymyway.com/static/concierge.js?v=20261117c" data-site="rpl-class"></script>
 </body>
 </html>
