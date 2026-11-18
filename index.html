@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美式傘繩藝術 DIY｜快拆求生手環 線上教學 — 結繩領導學苑</title>
+<meta name="description" content="一條傘繩，平時是有型的手環，需要時還能快速拆解成實用繩索。跟著 50 年結繩達人、《結繩領導學》作者蔡曜隆，學會五款美式快拆求生手環。">
+<meta property="og:title" content="美式傘繩藝術 DIY｜快拆求生手環 線上教學">
+<meta property="og:description" content="跟著 50 年結繩達人蔡曜隆，學會五款美式快拆求生手環。">
+<meta property="og:image" content="assets/course-cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A2240; --bg-2:#0E2C52; --bg-3:#133660; --navy:#061A33;
+  --paper:#FFF8EC; --paper-2:#F4EFE6; --ink:#0A2240; --ink-2:#3B5476; --line:#2B4D7B; --line-ink:rgba(10,34,64,.18);
+  --text:#F4EFE6; --muted:#B9C6D9;
+  --accent:#FF7F3F; --accent-2:#FF9A5E; --gold:#FFB26B; --accent-ink:#B5470F; --on-accent:#1A1206;
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif; --num:"Big Shoulders Display","Noto Sans TC",sans-serif;
+  --wrap:1280px; --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.75;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 2.4rem);margin-inline:auto}
+.eyebrow{font-family:var(--num);font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:"";width:2.2rem;height:2px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.01em}
+h3{font-size:1.4rem;font-weight:700}
+.nw{white-space:nowrap}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.6rem 1.5rem;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .18s var(--ease),background .18s,color .18s,box-shadow .18s}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 30px -10px rgba(255,127,63,.7)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--accent-2)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn svg{width:1.1em;height:1.1em}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,34,64,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4.4rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--serif);font-weight:900;font-size:1.15rem;letter-spacing:.06em}
+.brand-mark{width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:1.3rem;height:1.3rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+.nav-links a:hover,.nav-links a.on{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.menu-btn{display:none;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);place-items:center}
+.menu-btn svg{width:1.3rem;height:1.3rem}
+@media (max-width:1180px){
+  .nav-links{position:fixed;inset:4.4rem 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:rgba(10,34,64,.97);border-bottom:1px solid var(--line);padding:.6rem 1.2rem 1.2rem;transform:translateY(-120%);transition:transform .3s var(--ease);z-index:-1}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}
+  .menu-btn{display:grid}
+}
+@media (max-width:620px){.nav-cta .btn{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:7rem 0 5rem;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(43,77,123,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(43,77,123,.35) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 60% at 70% 40%,transparent 0,var(--bg) 85%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.1;letter-spacing:-.02em;margin:1.2rem 0 1.6rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{font-size:1.15rem;color:var(--muted);max-width:32em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem;align-items:center}
+.price-tag{display:flex;align-items:baseline;gap:.8rem;margin-top:2.4rem;flex-wrap:wrap}
+.price-tag .now{font-family:var(--num);font-weight:900;font-size:3.2rem;line-height:1;color:var(--text)}
+.price-tag .now small{font-size:1.2rem;margin-right:.2rem;color:var(--muted);font-weight:700}
+.price-tag .was{color:var(--muted);text-decoration:line-through}
+.price-tag .off{font-family:var(--num);font-weight:700;letter-spacing:.06em;background:rgba(255,127,63,.16);color:var(--accent);padding:.1rem .7rem;border-radius:999px}
+.hero-photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo figcaption{position:absolute;left:1.2rem;bottom:1.2rem;right:1.2rem;background:rgba(10,34,64,.72);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.hero-photo figcaption b{font-family:var(--serif);font-size:1.15rem}
+.scroll-hint{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.scroll-hint i{width:2px;height:2.6rem;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:30rem;aspect-ratio:4/3}}
+
+/* text rise */
+.rise .ln{display:block;overflow:hidden}
+.rise .ln>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 1s var(--ease),opacity 1s}
+.rise.in .ln>span{transform:none;opacity:1}
+.rise .ln:nth-child(2)>span{transition-delay:.12s}.rise .ln:nth-child(3)>span{transition-delay:.24s}
+
+/* ---------- TRAILER (scroll shrink) ---------- */
+.trailer-stage{height:220vh;position:relative}
+.trailer-sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.trailer-frame{position:relative;width:100vw;height:100vh;border-radius:0;overflow:hidden;will-change:width,height,border-radius;background:var(--navy)}
+.trailer-frame img{width:100%;height:100%;object-fit:cover;opacity:.78}
+.trailer-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,4vw,3.5rem);background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.trailer-over h2{font-size:clamp(1.8rem,3.6vw,3rem)}
+.play-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6.5rem;height:6.5rem;border-radius:50%;background:rgba(255,127,63,.92);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,127,63,.55);animation:pulse 2.4s infinite;transition:transform .2s var(--ease)}
+.play-big:hover{transform:translate(-50%,-50%) scale(1.06)}
+.play-big svg{width:2.2rem;height:2.2rem;color:var(--on-accent);margin-left:.3rem}
+@keyframes pulse{70%{box-shadow:0 0 0 1.6rem rgba(255,127,63,0)}100%{box-shadow:0 0 0 0 rgba(255,127,63,0)}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.3rem 0;background:var(--bg-2)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--serif);font-weight:700;font-size:1.5rem;white-space:nowrap;display:flex;align-items:center;gap:3rem;color:var(--muted)}
+.marquee span::after{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.sec{padding:clamp(5rem,10vw,9rem) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:3.5rem}
+.sec-head p{color:var(--muted);font-size:1.1rem}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:2.2rem 1.4rem 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--num);font-weight:900;font-size:clamp(3.6rem,7vw,6rem);line-height:.95;color:var(--text);display:flex;align-items:baseline;gap:.3rem}
+.stat .n sup{font-size:.36em;color:var(--accent);font-weight:700}
+.stat p{color:var(--muted);margin-top:.6rem}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat{padding-bottom:1.6rem;border-bottom:1px solid var(--line)}}
+
+/* story split */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.story-img{position:relative}
+.story-img img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover}
+.story-img .tag{position:absolute;right:-1rem;bottom:2rem;background:var(--accent);color:var(--on-accent);font-weight:700;padding:.7rem 1.2rem;border-radius:12px;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
+.story-body h2{margin:1rem 0 1.6rem}
+.story-body p+p{margin-top:1rem}
+.story-body p{color:var(--muted);font-size:1.08rem;max-width:34em}
+.story-body strong{color:var(--text);font-weight:700}
+.pull{font-family:var(--serif);font-weight:700;font-size:1.6rem;line-height:1.5;color:var(--text);border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2rem}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story-img .tag{right:1rem}}
+
+/* rope divider (signature) */
+.rope{display:block;width:100%;height:60px;color:var(--accent)}
+.rope path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease)}
+.rope path.b{stroke:#2A5C99}
+.rope path.a{stroke:var(--accent)}
+.rope.in path{stroke-dashoffset:0}
+.rope path.b{transition-delay:.25s}
+
+/* learn list */
+.learn{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.learn li{list-style:none;padding:2rem 1.5rem 2.2rem;border-right:1px solid var(--line);background:var(--bg-2);transition:background .25s}
+.learn li:last-child{border-right:0}
+.learn li:hover{background:var(--bg-3)}
+.learn .k{font-family:var(--num);font-weight:900;font-size:2.6rem;color:var(--accent);line-height:1}
+.learn h3{margin:1rem 0 .6rem;font-size:1.25rem}
+.learn p{color:var(--muted)}
+@media (max-width:1100px){.learn{grid-template-columns:1fr 1fr}.learn li{border-bottom:1px solid var(--line)}.learn li:nth-child(2n){border-right:0}}
+@media (max-width:620px){.learn{grid-template-columns:1fr}.learn li{border-right:0}}
+
+/* ---------- CURRICULUM (paper) ---------- */
+.paper{background:var(--paper);color:var(--ink)}
+.paper .muted,.paper .sec-head p{color:var(--ink-2)}
+.paper .eyebrow{color:var(--accent-ink)}
+.curri{display:grid;grid-template-columns:22rem 1fr;gap:3.5rem;align-items:start}
+.curri-side{position:sticky;top:6rem}
+.curri-side .summary{border-top:2px solid var(--ink);padding-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.curri-side .summary b{display:block;font-family:var(--num);font-weight:900;font-size:3rem;line-height:1}
+.curri-side .summary span{color:var(--ink-2)}
+.curri-side .note{margin-top:1.8rem;color:var(--ink-2);border-left:3px solid var(--accent-ink);padding-left:1rem}
+.curri-side .btn{margin-top:1.8rem}
+.chapters{list-style:none;border-top:1px solid var(--line-ink)}
+.chap{border-bottom:1px solid var(--line-ink)}
+.chap>button{width:100%;display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.2rem;align-items:center;text-align:left;padding:1.6rem 0;color:var(--ink)}
+.chap .no{font-family:var(--num);font-weight:900;font-size:3rem;line-height:1;color:var(--paper-2);-webkit-text-stroke:1.5px var(--ink);transition:color .25s}
+.chap.open .no,.chap>button:hover .no{color:var(--accent-ink);-webkit-text-stroke:0}
+.chap .t{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.4}
+.chap .meta{display:block;font-family:var(--sans);font-weight:400;font-size:1rem;color:var(--ink-2);margin-top:.2rem}
+.chap .chev{width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid var(--line-ink);display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+.chap .chev svg{width:1rem;height:1rem}
+.chap.open .chev{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.lessons{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.chap.open .lessons{grid-template-rows:1fr}
+.lessons>ol{overflow:hidden;list-style:none;padding-left:6.7rem}
+.lesson{display:grid;grid-template-columns:3.6rem 1fr auto;gap:1rem;align-items:center;padding:.9rem 0;border-top:1px dashed var(--line-ink)}
+.lesson:last-child{margin-bottom:1.6rem}
+.lesson .code{font-family:var(--num);font-weight:700;font-size:1.15rem;color:var(--ink-2)}
+.lesson .lt{line-height:1.5}
+.lesson .lt small{display:block;font-size:1rem;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font-size:1rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;white-space:nowrap}
+.pill svg{width:.95rem;height:.95rem}
+.pill.preview{background:var(--accent-ink);color:#fff}
+.pill.preview:hover{background:var(--ink)}
+.pill.lock{color:var(--ink-2);border:1px solid var(--line-ink)}
+.pill.soon{color:var(--ink-2);background:var(--paper-2)}
+.chap.bonus .no{-webkit-text-stroke:0;color:var(--accent-ink)}
+@media (max-width:1000px){.curri{grid-template-columns:1fr}.curri-side{position:static}}
+@media (max-width:620px){.chap>button{grid-template-columns:3.6rem 1fr auto}.chap .no{font-size:2.2rem}.lessons>ol{padding-left:0}.lesson{grid-template-columns:3rem 1fr}.lesson .pill{grid-column:2;justify-self:start}}
+
+/* ---------- INSTRUCTOR ---------- */
+.teacher{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.teacher-photo{position:sticky;top:6rem}
+.teacher-photo img{border-radius:var(--r);width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.teacher-photo figcaption{color:var(--muted);margin-top:.8rem}
+.teacher h2 small{display:block;font-family:var(--num);font-weight:700;font-size:1.3rem;letter-spacing:.12em;color:var(--muted);margin-top:.6rem}
+.motto{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.4rem 0}
+.motto div{border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.2rem;background:var(--bg-2)}
+.motto b{font-family:var(--serif);font-size:2.6rem;font-weight:900;color:var(--accent);line-height:1;display:block}
+.motto h3{margin:.6rem 0 .3rem;font-size:1.2rem}
+.motto p{color:var(--muted)}
+.roles{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.roles li{border:1px solid var(--line);border-radius:999px;padding:.35rem 1rem;color:var(--muted)}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-block:1px solid var(--line);padding:1.6rem 0;margin:2rem 0}
+.tstats b{font-family:var(--num);font-weight:900;font-size:2.8rem;line-height:1;display:block}
+.tstats span{color:var(--muted)}
+.timeline{list-style:none;margin-top:1rem}
+.timeline li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.timeline .y{font-family:var(--num);font-weight:900;font-size:1.8rem;color:var(--accent);line-height:1.2}
+.timeline h3{font-size:1.15rem;margin-bottom:.2rem}
+.timeline p{color:var(--muted)}
+.quote{font-family:var(--serif);font-size:1.5rem;font-weight:700;line-height:1.55;margin-top:2.4rem;padding:1.8rem;border-radius:var(--r);background:var(--bg-2);border:1px solid var(--line)}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-weight:400;font-size:1rem;color:var(--muted);margin-top:.8rem}
+@media (max-width:960px){.teacher{grid-template-columns:1fr}.teacher-photo{position:static;max-width:30rem}.motto,.tstats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.motto{grid-template-columns:1fr}}
+
+/* ---------- GALLERY ---------- */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:11rem;gap:1rem}
+.gallery figure{position:relative;overflow:hidden;border-radius:14px;background:var(--bg-3)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .6s;opacity:0}
+.gallery img.ok{opacity:1}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:500}
+.g1{grid-column:span 5;grid-row:span 3}.g2{grid-column:span 4;grid-row:span 2}.g3{grid-column:span 3;grid-row:span 2}
+.g4{grid-column:span 3;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 5;grid-row:span 1}
+@media (max-width:860px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:12rem}.gallery figure{grid-column:span 1!important;grid-row:span 1!important}.g1{grid-column:span 2!important;grid-row:span 2!important}}
+
+/* ---------- FIT / METHOD ---------- */
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:2rem}
+.card .ico{width:3rem;height:3rem;border-radius:12px;background:rgba(255,127,63,.14);color:var(--accent);display:grid;place-items:center;margin-bottom:1.2rem}
+.card .ico svg{width:1.5rem;height:1.5rem}
+.card h3{margin-bottom:.6rem}
+.card p{color:var(--muted)}
+.card p+p{margin-top:.6rem}
+.safety{margin-top:1.2rem;display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;border:1px solid rgba(255,127,63,.4);background:rgba(255,127,63,.06);border-radius:var(--r);padding:1.8rem 2rem}
+.safety svg{width:2.2rem;height:2.2rem;color:var(--accent)}
+.safety h3{margin-bottom:.4rem}
+.safety p{color:var(--muted)}
+@media (max-width:960px){.fit{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:56rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.4rem 0;font-family:var(--serif);font-weight:700;font-size:1.25rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--num);font-size:1.8rem;line-height:1;color:var(--accent);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:1.4rem;max-width:44em}
+
+/* ---------- FINAL CTA ---------- */
+.final{background:radial-gradient(ellipse 70% 80% at 50% 120%,rgba(255,127,63,.26),transparent 70%),var(--navy);text-align:center;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(2.2rem,5vw,4.2rem);margin:1.2rem auto 1rem;max-width:16em}
+.final .eyebrow{justify-content:center}
+.final .eyebrow::after{content:"";width:2.2rem;height:2px;background:currentColor}
+.final .price-tag{justify-content:center}
+.final .hero-actions{justify-content:center}
+.countdown{display:none;justify-content:center;gap:.8rem;margin-top:2rem}
+.countdown.on{display:flex}
+.countdown div{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;min-width:5.2rem;padding:.7rem .4rem}
+.countdown b{font-family:var(--num);font-weight:900;font-size:2.6rem;line-height:1;display:block}
+.countdown span{color:var(--muted)}
+.countdown-label{color:var(--muted);margin-top:2rem;display:none}
+.countdown-label.on{display:block}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 7rem;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
+.foot h3{color:var(--text);font-size:1.15rem;margin-bottom:.8rem}
+.foot ul{list-style:none}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--text)}
+.copy{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+@media (max-width:860px){.foot{grid-template-columns:1fr}}
+
+/* ---------- dot nav + top + sticky buy ---------- */
+.dots{position:fixed;right:1.2rem;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:.9rem;list-style:none}
+.dots a{display:block;width:.8rem;height:.8rem;border-radius:50%;border:1.5px solid var(--muted);position:relative;transition:background .2s,transform .2s}
+.dots a.on{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.dots a span{position:absolute;right:1.6rem;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--bg-2);border:1px solid var(--line);color:var(--text);padding:.2rem .8rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+.dots.on-paper a{border-color:var(--ink-2)}
+@media (max-width:1180px){.dots{display:none}}
+.totop{position:fixed;right:1.2rem;bottom:1.2rem;z-index:45;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;opacity:0;transform:translateY(1rem);transition:opacity .25s,transform .25s;pointer-events:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:1.2rem;height:1.2rem}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:44;background:rgba(10,34,64,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.8rem 1.2rem;display:none;align-items:center;justify-content:space-between;gap:1rem;transform:translateY(100%);transition:transform .3s var(--ease)}
+.buybar.on{transform:none}
+.buybar b{font-family:var(--num);font-weight:900;font-size:1.8rem}
+.buybar s{color:var(--muted);margin-left:.5rem}
+@media (max-width:860px){.buybar{display:flex}.totop{bottom:5.6rem}}
+.buybar .btn{white-space:nowrap;flex:none}
+@media (max-width:760px){.play-big{width:4.4rem;height:4.4rem}.play-big svg{width:1.6rem;height:1.6rem}}
+@media (max-width:460px){.buybar s{display:none}.eyebrow{letter-spacing:.08em}.final h2{font-size:1.8rem}.story-img .tag{left:1rem;right:1rem;text-align:center}}
+
+/* ---------- MODAL PLAYER ---------- */
+dialog.player{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none;margin:auto;color:var(--text)}
+dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
+.player-box{background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.player-box video{width:100%;aspect-ratio:16/9;display:block;background:var(--navy)}
+.player-empty{aspect-ratio:16/9;display:none;place-items:center;text-align:center;padding:2rem;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),url(assets/course-cover.webp) center/cover}
+.player-empty h3{font-size:1.6rem;margin-bottom:.4rem}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
+.player-head b{font-family:var(--serif);font-size:1.25rem}
+.x{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.x svg{width:1.1rem;height:1.1rem}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal,.rise .ln>span{opacity:1;transform:none}
+  .rope path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="結繩領導學苑 回到頂端">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 7c3-4 8-3 9 1M12 17c-3 4-8 3-9-1"/></svg></span>
+      結繩領導學苑
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story">課程簡介</a></li>
+      <li><a href="#curriculum">課程綱要</a></li>
+      <li><a href="#teacher">講師介紹</a></li>
+      <li><a href="#works">作品集</a></li>
+      <li><a href="#faq">常見問題</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary js-buy" href="#">立即購課</a>
+      <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" data-label="開場">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Paracord Art · Online Course</p>
+      <h1 class="rise" id="heroTitle">
+        <span class="ln"><span>一條傘繩，</span></span>
+        <span class="ln"><span>平時是<em>手環</em>，</span></span>
+        <span class="ln"><span>需要時是<em>繩索</em>。</span></span>
+      </h1>
+      <p class="hero-lead">美式傘繩藝術 DIY｜快拆求生手環 線上教學。跟著 50 年結繩達人、《結繩領導學》作者蔡曜隆，一步一步編出五款美式快拆求生手環。</p>
+      <div class="price-tag">
+        <span class="now"><small>NT$</small><span class="js-price">1,680</span></span>
+        <span class="was">原價 NT$ <span class="js-was">2,880</span></span>
+        <span class="off js-off">5.8 折</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary js-buy" href="#">立即購課，開始學習
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn-ghost" data-play="trailer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>看課程介紹</button>
+      </div>
+    </div>
+    <figure class="hero-photo reveal">
+      <img src="assets/teacher-knot.jpg" alt="講師蔡曜隆手持親手編織的傘繩作品" width="800" height="1200">
+      <figcaption><span><b>蔡曜隆</b>　大家叫他「曜董」</span><span class="muted">結繩 50 年</span></figcaption>
+    </figure>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><i></i></div>
+</section>
+
+<!-- ================= TRAILER (scroll shrink) ================= -->
+<section class="trailer-stage" id="trailer" data-label="介紹影片" aria-label="課程介紹影片">
+  <div class="trailer-sticky">
+    <div class="trailer-frame" id="trailerFrame">
+      <img src="assets/course-cover.webp" alt="美式傘繩藝術 DIY 快拆求生手環 課程封面" width="1600" height="900">
+      <button class="play-big" data-play="trailer" aria-label="播放課程介紹影片"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="trailer-over">
+        <p class="eyebrow">Course Trailer</p>
+        <h2>先看兩分鐘，<span class="nw">就知道你會不會愛上它</span></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq">
+  <span>單索快拆</span><span>拉鍊型麻花</span><span>複式拉鍊型</span><span>戰斧</span><span>布萊溫</span><span>營釘結</span><span>猴拳結</span><span>550 傘繩</span><span>EDC 隨身裝備</span>
+</div></div>
+
+<!-- ================= STORY ================= -->
+<section class="sec" id="story" data-label="課程簡介">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-img reveal">
+        <img src="assets/bracelet-rock.jpg" alt="放在岩石上的藍白黑三色傘繩手環，蔡曜隆親手編織" width="1200" height="583" style="aspect-ratio:4/5">
+        <span class="tag">美式快拆傘繩手環　中文版上線</span>
+      </div>
+      <div class="story-body reveal">
+        <p class="eyebrow">Why Paracord</p>
+        <h2>好看只是第一眼，<br>真正有趣的是結構</h2>
+        <p>在美國，傘繩手環不只是手作飾品，更是結合<strong>軍事文化、戶外探索與日常隨身裝備</strong>的特色工藝。</p>
+        <p>從早期降落傘繩索的軍事用途，到後來成為露營、登山與戶外愛好者喜愛的編織作品，傘繩藝術逐漸形成獨特的實用美學。</p>
+        <p>一條看似普通的繩子，透過巧妙的穿繞與編織，就能變成風格鮮明的手環；需要用繩時，快拆設計還能迅速解開，取出備用繩材。</p>
+        <p class="pull">不只教你「怎麼編」，<br>還帶你理解每款作品在戶外與日常裡的用法。</p>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-top:clamp(4rem,8vw,7rem)">
+      <div class="stat"><div class="n"><span data-count="50">0</span><sup>年</sup></div><p>講師結繩經驗，國二就開始玩繩</p></div>
+      <div class="stat"><div class="n"><span data-count="6">0</span><sup>章</sup></div><p>由淺入深的完整教學單元</p></div>
+      <div class="stat"><div class="n"><span data-count="5">0</span><sup>款</sup></div><p>不同結構的快拆求生手環</p></div>
+      <div class="stat"><div class="n"><span class="js-lesson-count" data-count="0">0</span><sup>堂</sup></div><p>影音單元，可隨時暫停、重播</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="rope" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+  <path class="a" d="M0 30 C 60 0, 120 0, 180 30 S 300 60, 360 30 S 480 0, 540 30 S 660 60, 720 30 S 840 0, 900 30 S 1020 60, 1080 30 S 1200 0, 1260 30 S 1380 60, 1440 30"/>
+  <path class="b" d="M0 30 C 60 60, 120 60, 180 30 S 300 0, 360 30 S 480 60, 540 30 S 660 0, 720 30 S 840 60, 900 30 S 1020 0, 1080 30 S 1200 60, 1260 30 S 1380 0, 1440 30"/>
+</svg>
+
+<!-- ================= LEARN ================= -->
+<section class="sec" id="learn" data-label="你會學到">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">What You'll Learn</p><h2 style="margin-top:1rem">這堂課，<br>你可以學到什麼？</h2></div>
+      <p>從認識材料到完成作品，從動手編織到理解快拆原理。學會之後，送禮、自用、創造話題的酷東西，都能自己做。</p>
+    </div>
+    <ol class="learn reveal">
+      <li><div class="k">01</div><h3>認識傘繩</h3><p>了解傘繩種類、材料特色、起源及基本工具。</p></li>
+      <li><div class="k">02</div><h3>五款編織技法</h3><p>從穿繞順序、結構固定到手環完成，跟著影片逐步練習。</p></li>
+      <li><div class="k">03</div><h3>快拆原理</h3><p>認識不同快拆結構，以及如何將手環還原為備用繩索。</p></li>
+      <li><div class="k">04</div><h3>實用情境</h3><p>傘繩在裝備整理、臨時綑綁、物品固定上的用途與限制。</p></li>
+      <li><div class="k">05</div><h3>手腦協調</h3><p>觀察、記憶步驟、雙手操作與調整張力，練出專注力。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CURRICULUM ================= -->
+<section class="sec paper" id="curriculum" data-label="課程綱要">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Curriculum</p><h2 style="margin-top:1rem">課程綱要</h2></div>
+      <p>六大教學單元，外加曜董的傘繩作品集。點開每一章看完整單元，標示「試看」的影片不用購買也能先看。</p>
+    </div>
+    <div class="curri">
+      <aside class="curri-side reveal">
+        <div class="summary">
+          <div><b id="sumChap">0</b><span>個章節</span></div>
+          <div><b id="sumLesson">0</b><span>堂影音單元</span></div>
+        </div>
+        <p class="note">課程為數位影音教學，不包含實體傘繩材料與工具。建議先準備好傘繩與編織工具，再依順序完成作品。</p>
+        <a class="btn btn-primary js-buy" href="#">立即購課 NT$ <span class="js-price">1,680</span></a>
+      </aside>
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section class="sec" id="teacher" data-label="講師介紹">
+  <div class="wrap teacher">
+    <figure class="teacher-photo reveal">
+      <img src="assets/teacher-portrait.webp" alt="蔡曜隆 Richard Tsai 形象照" width="665" height="1004" loading="lazy">
+      <figcaption>大地工程師．結繩職人．企業教練</figcaption>
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">Your Instructor</p>
+      <h2 style="margin-top:1rem">蔡曜隆<small>RICHARD TSAI · 曜董</small></h2>
+      <p class="muted" style="font-size:1.1rem;margin-top:1.4rem">從國二的登山繩，到工地的鑽掘機，再到講台上的猴拳結。他畢生在兩種聲音之間工作：鑽掘機打進岩盤的轟鳴，和傘繩在指尖摩擦的沙沙聲。</p>
+
+      <div class="motto">
+        <div><b>尺</b><h3>心中有尺</h3><p>價值與底線，拿來校準自己。</p></div>
+        <div><b>線</b><h3>手中有線</h3><p>資源與連結，可鬆、可緊、能承重。</p></div>
+        <div><b>光</b><h3>眼裡有光</h3><p>愛與希望，讓衝突變成託付。</p></div>
+      </div>
+
+      <ul class="roles">
+        <li>《結繩領導學》作者</li><li>傘繩龍工作室 創辦人</li><li>BNI 台灣 國家培訓暨國家發展董事</li><li>上溢營造 總工程師</li><li>光線尺顧問 負責人</li>
+      </ul>
+
+      <div class="tstats">
+        <div><b><span data-count="40">0</span></b><span>年大地工程經驗</span></div>
+        <div><b><span data-count="50">0</span></b><span>年結繩經驗</span></div>
+        <div><b><span data-count="20">0</span>+</b><span>篇工程學術論文</span></div>
+        <div><b><span data-count="3">0</span>週</b><span>新書上市即二刷</span></div>
+      </div>
+
+      <ol class="timeline">
+        <li><span class="y">1975</span><div><h3>結繩啟蒙</h3><p>國中二年級愛上登山、野營與結繩。繩結是作品，也是求生工具，這條線一拉就是 50 年。</p></div></li>
+        <li><span class="y">1999</span><div><h3>921 地震</h3><p>帶物資進災區，在兩百多名住戶面前實事求是，最後受託主導整棟大樓的結構補強。</p></div></li>
+        <li><span class="y">2014</span><div><h3>加入 BNI</h3><p>學會編織「有效人脈」，後來成為國家培訓董事。</p></div></li>
+        <li><span class="y">2019</span><div><h3>創辦傘繩龍工作室</h3><p>「Paracord Dragon」把半世紀的結繩手感，變成作品，也變成一堂堂課。</p></div></li>
+        <li><span class="y">2026</span><div><h3>出版《結繩領導學》</h3><p>上市三週二刷，巡迴全台新書發表會超過 20 場。</p></div></li>
+      </ol>
+
+      <blockquote class="quote">「繩結裡的承重、鬆緊與取捨，就是我想教給你的東西。」<cite>— 蔡曜隆　<a href="https://event.bymyway.com/curated/richrd-tsai/" target="_blank" rel="noopener">看完整講師介紹 →</a></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS ================= -->
+<section class="sec" id="works" data-label="作品集" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Works</p><h2 style="margin-top:1rem">曜董傘繩作品集</h2></div>
+      <p>五十年手感，每一個繩結都有它的結構和用途。課程最後一章，帶你看曜董的作品與編法細節。</p>
+    </div>
+    <div class="gallery">
+      <figure class="g1"><img data-src="assets/monkey-fist-flip.jpg" alt="翻轉手上的猴拳結"><figcaption>猴拳結：內硬外軟</figcaption></figure>
+      <figure class="g2"><img data-src="assets/course-cover.webp" alt="紅黑配色的快拆求生手環繞在樹幹上" style="object-position:20% 50%"><figcaption>快拆求生手環</figcaption></figure>
+      <figure class="g3"><img data-src="assets/tent-knot.jpg" alt="營繩結示範"><figcaption>營繩結：可鬆可緊</figcaption></figure>
+      <figure class="g4"><img data-src="assets/monkey-fist.jpg" alt="手持紅白藍猴拳結"><figcaption>猴拳結</figcaption></figure>
+      <figure class="g5"><img data-src="assets/bracelet-rock.jpg" alt="藍白黑傘繩手環"><figcaption>三色傘繩手環</figcaption></figure>
+      <figure class="g6"><img data-src="assets/tools.jpg" alt="550 傘繩與剪刀、量尺等結繩工具"><figcaption>550 傘繩與結繩工具</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIT ================= -->
+<section class="sec" id="fit" data-label="適合誰" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Who It's For</p><h2 style="margin-top:1rem">誰適合學？怎麼學？</h2></div>
+      <p>一條繩子，五種快拆編織挑戰。從動手製作到理解結構，讓傘繩藝術成為兼具創意、技巧與樂趣的新技能。</p>
+    </div>
+    <div class="fit">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16z"/><path d="M9 20l3-5 3 5"/></svg></div><h3>戶外與 EDC 玩家</h3><p>喜愛露營、登山、軍事風格配件與日常隨身裝備的朋友，都能在這裡找到傘繩的魅力。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg></div><h3>手作與送禮</h3><p>喜歡 DIY 手作、想親手做一份有故事的禮物，或想增加動手動腦機會、挑戰新技能的學習者。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>線上影音，自己的節奏</h3><p>可依自己的速度暫停、重播、反覆練習。</p><p>建議先備好傘繩與工具，再依教學順序逐步完成作品。</p></div>
+    </div>
+    <div class="safety reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>
+      <div><h3>重要安全提醒</h3><p>傘繩手環可作為備用繩索的攜帶方式，但並非專業攀登、救援或防墜落安全裝備。繩索的承載能力須依材料規格、繩結結構及使用情境判斷，請勿用於人體懸吊、攀岩確保或其他高風險承重用途。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" data-label="常見問題">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">FAQ</p><h2 style="margin-top:1rem">常見問題</h2></div></div>
+    <div class="faq reveal">
+      <details><summary>課程有包含傘繩材料嗎？</summary><p>沒有。本課程為數位影音教學，不包含實體傘繩材料與工具。第一章會介紹傘繩種類與編織工具，幫你選對材料再開始。</p></details>
+      <details><summary>完全沒碰過結繩，跟得上嗎？</summary><p>可以。課程從傘繩入門開始，再依序進入五款手環；每款都拆成多段影片，可以隨時暫停、重播，照自己的速度練。</p></details>
+      <details><summary>購買後怎麼上課？</summary><p>購買後即可開始學習，用手機、平板或電腦觀看影音單元。</p></details>
+      <details><summary>做好的手環可以拿來攀岩或救援嗎？</summary><p>不行。傘繩手環是備用繩索的攜帶方式，不是專業攀登、救援或防墜落裝備，請勿用於人體懸吊或高風險承重用途。</p></details>
+      <details><summary>有問題可以問誰？</summary><p>歡迎寫信到 rplcons.tw@gmail.com，或來電 0911-494-605 洽詢。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="sec final" id="buy" data-label="立即購課">
+  <div class="wrap">
+    <p class="eyebrow">Start Today</p>
+    <h2><span class="nw">一條繩子，</span><span class="nw">五種快拆挑戰。</span><br><span class="nw">今天就動手</span><span class="nw">編第一條。</span></h2>
+    <p class="muted" style="font-size:1.1rem">學會編織送禮、自用、創造話題的酷東西！</p>
+    <p class="countdown-label" id="cdLabel">限時優惠倒數</p>
+    <div class="countdown" id="countdown" aria-live="off">
+      <div><b data-cd="d">00</b><span>天</span></div><div><b data-cd="h">00</b><span>時</span></div><div><b data-cd="m">00</b><span>分</span></div><div><b data-cd="s">00</b><span>秒</span></div>
+    </div>
+    <div class="price-tag">
+      <span class="now"><small>NT$</small><span class="js-price">1,680</span></span>
+      <span class="was">原價 NT$ <span class="js-was">2,880</span></span>
+      <span class="off js-off">5.8 折</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary js-buy" href="#">立即購課，開始學習
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#curriculum">再看一次課程綱要</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>結繩領導學苑</h3><p>心中有尺，手中有線，眼裡有光。</p></div>
+      <div><h3>聯絡我們</h3><ul><li><a href="mailto:rplcons.tw@gmail.com">rplcons.tw@gmail.com</a></li><li><a href="tel:0911494605">0911-494-605</a></li><li>新北市鶯歌區育英街 33 號（1 樓）</li></ul></div>
+      <div><h3>相關連結</h3><ul><li><a href="https://event.bymyway.com/curated/richrd-tsai/" target="_blank" rel="noopener">講師完整介紹</a></li><li><a href="#faq">常見問題</a></li><li><a href="#curriculum">課程綱要</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 結繩領導學苑　本網頁由 TAVA AI 製作</p>
+  </div>
+</footer>
+
+<ul class="dots" id="dots" aria-label="段落導覽"></ul>
+<a class="totop" id="totop" href="#top" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<div class="buybar" id="buybar"><div><b>NT$ <span class="js-price">1,680</span></b><s>NT$ <span class="js-was">2,880</span></s></div><a class="btn btn-primary js-buy" href="#">立即購課</a></div>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-head"><b id="playerTitle">影片</b><button class="x" id="playerClose" aria-label="關閉影片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="player-box">
+    <video id="playerVideo" controls playsinline preload="none" poster="assets/course-cover.webp"></video>
+    <div class="player-empty" id="playerEmpty"><div><h3>影片即將上架</h3><p class="muted">這支影片正在準備中，敬請期待。</p></div></div>
+  </div>
+</dialog>
+
+<script>
+/* ==================================================================
+   課程設定 — 之後只要改這裡就好
+   · 影片：把每一堂的 src 填上影片網址（mp4，或 YouTube 網址也可以）
+   · preview: true  → 未購買也能「試看」
+   · buyUrl：購買按鈕要連去的網址
+   · saleEndsAt：限時優惠截止時間（例如 "2026-12-31T23:59:59+08:00"），留空就不顯示倒數
+   ================================================================== */
+const COURSE = {
+  buyUrl: "https://classroo.tw/rpl/courses/CQMMah9X",
+  price: 1680,
+  originalPrice: 2880,
+  saleEndsAt: "",
+  trailer: { title: "課程介紹", src: "" },
+  chapters: [
+    { no: "01", title: "美式傘繩介紹", sub: "種類、由來與編織工具", lessons: [
+      { code: "1-1", title: "快拆傘繩求生手環課程介紹", min: 2, preview: true, src: "" },
+      { code: "1-2", title: "傘繩的由來、種類與應用", min: null, preview: true, src: "" },
+      { code: "1-3", title: "傘繩飾品編織工具與材料種類介紹", min: 8, preview: true, src: "" },
+    ]},
+    { no: "02", title: "單索快拆傘繩求生手環", sub: "單鎖結構的穿繞與固定", lessons: [
+      { code: "2-1", title: "野外與日常應用－營釘結", min: null, src: "" },
+      { code: "2-2", title: "單索快拆求生手環　介紹與應用", min: 6, src: "" },
+      { code: "2-3", title: "單索快拆傘繩求生手環　材料與工具", min: 1, src: "" },
+      { code: "2-4", title: "單索快拆傘繩求生手環　編織技巧（上）", min: 10, src: "" },
+      { code: "2-5", title: "單索快拆傘繩求生手環　編織技巧（下）", min: 5, src: "" },
+    ]},
+    { no: "03", title: "拉鍊型麻花快拆求生手環", sub: "麻花紋理、方向與張力控制", lessons: [
+      { code: "3-1", title: "拉鍊型麻花快拆求生手環　編織技巧（上）", min: 2, src: "" },
+      { code: "3-2", title: "拉鍊型麻花快拆求生手環　編織技巧（中）", min: 6, src: "" },
+      { code: "3-3", title: "拉鍊型麻花快拆求生手環　編織技巧（下）", min: 3, src: "" },
+    ]},
+    { no: "04", title: "複式拉鍊型快拆求生手環", sub: "繩索交錯順序與紋理變化", lessons: [
+      { code: "4-1", title: "複式拉鍊型快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "4-2", title: "複式拉鍊型快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "4-3", title: "複式拉鍊型快拆求生手環　野外與日常應用", min: null, src: "" },
+    ]},
+    { no: "05", title: "戰斧快拆求生手環", sub: "編織順序、固定與拆解技巧", lessons: [
+      { code: "5-1", title: "戰斧快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "5-2", title: "戰斧快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "5-3", title: "戰斧快拆求生手環　野外與日常應用", min: null, src: "" },
+    ]},
+    { no: "06", title: "布萊溫快拆求生手環", sub: "繩結組合、鬆緊調整與完成技巧", lessons: [
+      { code: "6-1", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "6-2", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "6-3", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
+      { code: "6-4", title: "布萊溫快拆求生手環　野外與日常應用", min: null, src: "" },
+    ]},
+    { no: "★", title: "曜董傘繩作品集", sub: "五十年手感的作品與細節", bonus: true, lessons: [
+      { code: "★", title: "曜董傘繩作品集", min: null, src: "" },
+    ]},
+  ]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const fmt = n => n.toLocaleString("en-US");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+/* ---------- prices & buy links ---------- */
+$$(".js-price").forEach(e => e.textContent = fmt(COURSE.price));
+$$(".js-was").forEach(e => e.textContent = fmt(COURSE.originalPrice));
+$$(".js-off").forEach(e => e.textContent = (Math.round(COURSE.price / COURSE.originalPrice * 100) / 10) + " 折");
+$$(".js-buy").forEach(a => { a.href = COURSE.buyUrl; a.target = "_blank"; a.rel = "noopener"; });
+
+/* ---------- curriculum render ---------- */
+const lessonsAll = COURSE.chapters.filter(c => !c.bonus).flatMap(c => c.lessons);
+$("#sumChap").textContent = COURSE.chapters.length;
+$("#sumLesson").textContent = lessonsAll.length;
+$(".js-lesson-count").dataset.count = lessonsAll.length;
+const chapList = $("#chapters");
+COURSE.chapters.forEach((c, ci) => {
+  const total = c.lessons.reduce((s, l) => s + (l.min || 0), 0);
+  const li = document.createElement("li");
+  li.className = "chap" + (ci === 0 ? " open" : "") + (c.bonus ? " bonus" : "");
+  const id = "chap-" + ci;
+  li.innerHTML = `
+    <button aria-expanded="${ci===0}" aria-controls="${id}">
+      <span class="no">${c.no}</span>
+      <span class="t">${c.bonus ? "加碼" : "第" + "一二三四五六七八九"[ci] + "章"}　${c.title}
+        <span class="meta">${c.sub}・${c.lessons.length} 個單元${total ? "・約 " + total + " 分" : ""}</span></span>
+      <span class="chev" aria-hidden="true">${ICON.plus}</span>
+    </button>
+    <div class="lessons" id="${id}"><ol>${c.lessons.map((l, li2) => {
+      let act;
+      if (l.preview) act = `<button class="pill preview" data-ch="${ci}" data-ls="${li2}">${ICON.play}試看</button>`;
+      else act = `<span class="pill lock">${ICON.lock}購課後觀看</span>`;
+      return `<li class="lesson"><span class="code">${l.code}</span><span class="lt">${l.title}${l.min ? `<small>影片・${l.min} 分</small>` : ""}</span>${act}</li>`;
+    }).join("")}</ol></div>`;
+  chapList.appendChild(li);
+});
+chapList.addEventListener("click", e => {
+  const btn = e.target.closest(".chap>button");
+  if (btn) { const ch = btn.parentElement; const o = ch.classList.toggle("open"); btn.setAttribute("aria-expanded", o); return; }
+  const pv = e.target.closest("[data-ls]");
+  if (pv) { const l = COURSE.chapters[pv.dataset.ch].lessons[pv.dataset.ls]; openPlayer(l.code + "　" + l.title, l.src); }
+});
+
+/* ---------- player ---------- */
+const dlg = $("#player"), vid = $("#playerVideo"), empty = $("#playerEmpty");
+function openPlayer(title, src) {
+  $("#playerTitle").textContent = title;
+  const box = $(".player-box"); box.querySelector("iframe")?.remove();
+  vid.removeAttribute("src"); vid.style.display = "none"; empty.style.display = "none";
+  const yt = src && src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  if (!src) empty.style.display = "grid";
+  else if (yt) { const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`; f.allow = "autoplay; encrypted-media; fullscreen"; f.allowFullscreen = true; f.title = title; f.style.cssText = "width:100%;aspect-ratio:16/9;border:0;display:block"; box.prepend(f); }
+  else { vid.src = src; vid.style.display = "block"; vid.play().catch(()=>{}); }
+  dlg.showModal();
+}
+function closePlayer(){ vid.pause(); $(".player-box iframe")?.remove(); dlg.close(); }
+$("#playerClose").onclick = closePlayer;
+dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
+dlg.addEventListener("cancel", () => { vid.pause(); $(".player-box iframe")?.remove(); });
+$$('[data-play="trailer"]').forEach(b => b.onclick = () => openPlayer(COURSE.trailer.title, COURSE.trailer.src));
+
+/* ---------- nav ---------- */
+const nav = $("#nav"), menuBtn = $("#menuBtn"), links = $("#navLinks");
+menuBtn.onclick = () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
+links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+/* ---------- hero text rise ---------- */
+requestAnimationFrame(() => setTimeout(() => $("#heroTitle").classList.add("in"), 150));
+
+/* ---------- 中文標題不留孤字：最後 3 字綁在一起 ---------- */
+$$("h2, .pull").forEach(h => {
+  const walk = n => { if (n.nodeType === 3 && n.textContent.trim()) return n; for (let i = n.childNodes.length - 1; i >= 0; i--) { const r = walk(n.childNodes[i]); if (r) return r; } };
+  const t = walk(h); if (!t || t.parentElement.classList.contains("nw")) return;
+  const s = t.textContent.replace(/\s+$/,""); if (s.length < 5) return;
+  const tail = document.createElement("span"); tail.className = "nw"; tail.textContent = s.slice(-3);
+  t.textContent = s.slice(0, -3); t.after(tail);
+});
+
+/* ---------- count up ---------- */
+function countUp(el) {
+  const to = +el.dataset.count, d = 1600, t0 = performance.now();
+  if (reduce) { el.textContent = to; return; }
+  const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- reveal / count / rope / lazy img ---------- */
+$$(".rope path").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  if (el.dataset.count !== undefined) countUp(el);
+  else if (el.dataset.src) { el.onload = () => el.classList.add("ok"); el.src = el.dataset.src; el.removeAttribute("data-src"); }
+  else el.classList.add("in");
+  io.unobserve(el);
+}), { rootMargin: "0px 0px -10% 0px" });
+$$(".reveal, .rope, [data-count], img[data-src]").forEach(el => io.observe(el));
+
+/* ---------- section dots ---------- */
+const secs = $$("main section[data-label]"), dots = $("#dots");
+secs.forEach(s => { const li = document.createElement("li"); li.innerHTML = `<a href="#${s.id}"><span>${s.dataset.label}</span></a>`; dots.appendChild(li); });
+const dotLinks = $$("a", dots), navA = $$("a", links);
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  dotLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  navA.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  dots.classList.toggle("on-paper", e.target.classList.contains("paper"));
+}), { rootMargin: "-45% 0px -50% 0px" });
+secs.forEach(s => spy.observe(s));
+
+/* ---------- scroll: nav state, trailer shrink, to-top, buybar ---------- */
+const over = $(".trailer-over"), frame = $("#trailerFrame"), stage = $("#trailer"), totop = $("#totop"), buybar = $("#buybar");
+function onScroll() {
+  const y = scrollY, vh = innerHeight, vw = innerWidth;
+  nav.classList.toggle("scrolled", y > 40);
+  totop.classList.toggle("on", y > vh * 1.5);
+  buybar.classList.toggle("on", y > vh * .8 && $("#buy").getBoundingClientRect().top > vh);
+  const r = stage.getBoundingClientRect();
+  let p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+  if (reduce) p = 1;
+  const tw = Math.min(vw - 40, 1180), th = tw * 9 / 16;
+  frame.style.width = (vw - (vw - tw) * p) + "px";
+  frame.style.height = (vh - (vh - Math.min(th, vh - 120)) * p) + "px";
+  frame.style.borderRadius = (28 * p) + "px";
+  over.style.opacity = vw < 760 ? Math.max(0, 1 - p * 1.6) : 1;
+}
+addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+/* ---------- marquee duplicate ---------- */
+const mq = $("#mq"); mq.innerHTML += mq.innerHTML;
+
+/* ---------- countdown (only if saleEndsAt set) ---------- */
+if (COURSE.saleEndsAt) {
+  const end = new Date(COURSE.saleEndsAt).getTime();
+  const cd = $("#countdown"), set = (k, v) => { const b = $(`[data-cd="${k}"]`, cd); const s = String(v).padStart(2, "0"); if (b.textContent !== s) b.textContent = s; };
+  const tick = () => {
+    const ms = end - Date.now();
+    if (ms <= 0) { cd.classList.remove("on"); $("#cdLabel").classList.remove("on"); return; }
+    cd.classList.add("on"); $("#cdLabel").classList.add("on");
+    set("d", Math.floor(ms / 864e5)); set("h", Math.floor(ms / 36e5) % 24); set("m", Math.floor(ms / 6e4) % 60); set("s", Math.floor(ms / 1e3) % 60);
+    setTimeout(tick, 1000);
+  };
+  tick();
+}
+
+/* ---------- particle wave (hero) ---------- */
+(() => {
+  const cv = $("#wave"), ctx = cv.getContext("2d"); let W, H, dpr, mx = 0, my = 0, tx = 0, ty = 0, run = true;
+  const COLS = 70, ROWS = 36;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  addEventListener("pointermove", e => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); });
+  new IntersectionObserver(([e]) => { run = e.isIntersecting; if (run) requestAnimationFrame(draw); }).observe(cv);
+  function draw(t) {
+    if (!run) return;
+    mx += (tx - mx) * .04; my += (ty - my) * .04;
+    ctx.clearRect(0, 0, W, H);
+    const time = reduce ? 0 : t * .0006;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const x = (c / (COLS - 1) - .5) * 2.4, z = r / (ROWS - 1);
+      const yv = Math.sin(x * 2.2 + time + z * 3) * .18 + Math.cos(z * 5 - time * 1.3 + x) * .12;
+      const depth = 1 / (0.45 + z * 1.4);
+      const px = W * .5 + (x + mx * .3) * W * .42 * depth;
+      const py = H * (.42 + my * .04) + (yv + .38 - z * .1) * H * .55 * depth;
+      if (px < -10 || px > W + 10 || py < 0 || py > H) continue;
+      const a = Math.max(0, .55 - z * .45) * (0.5 + yv);
+      ctx.fillStyle = `rgba(255,${140 + Math.round(yv * 110)},${70 + Math.round(yv*60)},${Math.max(.06, a)})`;
+      ctx.fillRect(px, py, 1.6 * depth, 1.6 * depth);
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
