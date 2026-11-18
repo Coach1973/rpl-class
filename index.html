@@ -183,6 +183,8 @@ section{position:relative}
 .chap.open .chev{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
 .lessons{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .chap.open .lessons{grid-template-rows:1fr}
+.lessons>ol{visibility:hidden;transition:visibility 0s .4s}
+.chap.open .lessons>ol{visibility:visible;transition-delay:0s}
 .lessons>ol{overflow:hidden;list-style:none;padding-left:6.7rem}
 .lesson{display:grid;grid-template-columns:3.6rem 1fr auto;gap:1rem;align-items:center;padding:.9rem 0;border-top:1px dashed var(--line-ink)}
 .lesson:last-child{margin-bottom:1.6rem}
@@ -318,7 +320,7 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
 
 /* ---------- 購課／登入／須知 視窗 ---------- */
 .nav-cta .acct-btn{display:inline-flex!important;min-height:2.6rem;padding:.35rem 1.1rem;font-size:.98rem;border:1.5px solid var(--line);color:var(--text);background:transparent;cursor:pointer;white-space:nowrap;flex:none}
-@media (max-width:620px){.nav-cta .acct-btn{min-height:2.3rem;padding:.25rem .85rem;font-size:.92rem}.brand{white-space:nowrap}}
+@media (max-width:620px){.nav-cta .acct-btn{min-height:2.3rem;padding:.25rem .85rem;font-size:1.25rem}.brand{white-space:nowrap}}
 .nav-cta .acct-btn:hover{border-color:var(--accent)}
 dialog.form-dlg{border:0;padding:0;border-radius:18px;width:min(480px,94vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);margin:auto}
 dialog.form-dlg.wide{width:min(760px,94vw)}
