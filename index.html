@@ -680,9 +680,11 @@ button.pill.lock:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
     </div>
     <div id="memberBox" hidden>
       <p class="lead" id="memberHello"></p>
-      <label for="nPw">改成你自己好記的密碼（至少 6 個字）</label><input type="password" id="nPw" autocomplete="new-password">
+      <details id="pwBox"><summary>想改密碼？點這裡（不改也能正常上課）</summary>
+      <label for="nPw">新密碼（至少 5 個字）</label><input type="password" id="nPw" autocomplete="new-password">
       <p class="err" id="pwErr" role="alert"></p>
       <button class="btn btn-primary" type="button" id="pwSave">儲存新密碼</button>
+      </details>
       <button class="btn btn-ghost" type="button" id="logoutBtn" style="color:var(--ink);border-color:var(--line-ink)">登出</button>
     </div>
   </form>
@@ -904,7 +906,7 @@ function openLogin(email) {
   if (!ME.logged_in) { location.href = "login.html" + (email ? "?e=" + encodeURIComponent(email) : ""); return; }
   $("#loginErr").textContent = ""; $("#pwErr").textContent = "";
   $("#loginFields").hidden = ME.logged_in; $("#memberBox").hidden = !ME.logged_in;
-  if (ME.logged_in) $("#memberHello").textContent = `${ME.name} 你好，你已開通全部課程。` + (ME.must_change ? "建議把開通密碼改成你自己好記的密碼：" : "");
+  if (ME.logged_in) $("#memberHello").textContent = `${ME.name} 你好，你已開通全部課程。` + (ME.must_change ? "建議把開通密碼改成你自己好記的密碼（點下方「想改密碼」）。" : "");
   loginDlg.showModal();
 }
 $("#acctBtn").addEventListener("click", () => openLogin());
@@ -914,12 +916,12 @@ $("#loginForm").addEventListener("submit", async e => {
   if (!d.ok) { $("#loginErr").textContent = d.error || "登入失敗，請再試一次"; return; }
   ME = { logged_in: true, name: d.name, must_change: d.must_change };
   $("#lPw").value = ""; renderCurri(); refreshAcct();
-  if (d.must_change) openLogin(); else { loginDlg.close(); document.getElementById("curriculum").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+  { loginDlg.close(); document.getElementById("curriculum").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
 });
 $("#pwSave").addEventListener("click", async () => {
   const d = await postJSON("/api/rpl/password", { new: $("#nPw").value });
   if (!d.ok) { $("#pwErr").textContent = d.error || "儲存失敗"; return; }
-  ME.must_change = false; $("#nPw").value = ""; loginDlg.close();
+  ME.must_change = false; $("#nPw").value = ""; $("#pwBox").open = false; loginDlg.close();
 });
 $("#logoutBtn").addEventListener("click", async () => {
   await postJSON("/api/rpl/logout", {});
