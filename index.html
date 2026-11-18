@@ -424,7 +424,7 @@ button.pill.lock:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
   <div class="trailer-sticky">
     <div class="trailer-frame" id="trailerFrame">
       <img src="assets/course-cover.webp" alt="美式傘繩藝術 DIY 快拆求生手環 課程封面" width="1600" height="900">
-      <button class="play-big" data-play="trailer" aria-label="播放課程介紹影片"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="play-big" data-jump="curriculum" aria-label="跳到課程綱要"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="trailer-over">
         <p class="eyebrow">Course Trailer</p>
         <h2>先看兩分鐘，<span class="nw">就知道你會不會愛上它</span></h2>
@@ -442,7 +442,7 @@ button.pill.lock:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
   <div class="wrap">
     <div class="story">
       <div class="story-img reveal">
-        <img src="assets/bracelet-rock.jpg" alt="放在岩石上的藍白黑三色傘繩手環，蔡曜隆親手編織" width="1200" height="583" style="aspect-ratio:4/5">
+        <img src="assets/bracelet-blue-orange.jpg" alt="放在岩石上的藍色傘繩手環，搭配橘色收尾繩結，蔡曜隆親手編織" width="2000" height="972" style="aspect-ratio:4/5;object-position:30% center">
         <span class="tag">美式快拆傘繩手環　中文版上線</span>
       </div>
       <div class="story-body reveal">
@@ -855,6 +855,7 @@ $("#playerClose").onclick = closePlayer;
 dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
 dlg.addEventListener("cancel", () => { vid.pause(); });
 $$('[data-play="trailer"]').forEach(b => b.onclick = () => openPlayer(COURSE.trailer.title, COURSE.trailer.code));
+$$('[data-jump="curriculum"]').forEach(b => b.onclick = () => $("#curriculum").scrollIntoView({ behavior: "smooth" }));
 
 /* ---------- 購課登記／登入／須知 ---------- */
 const buyDlg = $("#buyDlg"), loginDlg = $("#loginDlg"), termsDlg = $("#termsDlg");
