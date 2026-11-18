@@ -316,6 +316,41 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
 .x{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .x svg{width:1.1rem;height:1.1rem}
 
+/* ---------- 購課／登入／須知 視窗 ---------- */
+.nav-cta .acct-btn{display:inline-flex!important;min-height:2.6rem;padding:.35rem 1.1rem;font-size:.98rem;border:1.5px solid var(--line);color:var(--text);background:transparent;cursor:pointer;white-space:nowrap;flex:none}
+@media (max-width:620px){.nav-cta .acct-btn{min-height:2.3rem;padding:.25rem .85rem;font-size:.92rem}.brand{white-space:nowrap}}
+.nav-cta .acct-btn:hover{border-color:var(--accent)}
+dialog.form-dlg{border:0;padding:0;border-radius:18px;width:min(480px,94vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);margin:auto}
+dialog.form-dlg.wide{width:min(760px,94vw)}
+dialog.form-dlg::backdrop{background:rgba(6,26,51,.88);backdrop-filter:blur(6px)}
+.fd{padding:1.6rem 1.5rem 1.8rem}
+.fd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.4rem}
+.fd-head h3{font-family:var(--serif);font-size:1.5rem;line-height:1.3}
+.fd .x{border-color:var(--line-ink);color:var(--ink)}
+.fd p.lead{color:var(--ink-2);margin-bottom:1rem}
+.fd label{display:block;font-weight:700;margin:.9rem 0 .35rem}
+.fd input[type=text],.fd input[type=email],.fd input[type=tel],.fd input[type=password]{width:100%;font:inherit;font-size:1.05rem;padding:.75rem .9rem;border-radius:10px;border:1.5px solid var(--line-ink);background:#fff;color:var(--ink)}
+.fd input:focus{outline:none;border-color:var(--accent-ink)}
+.fd .agree{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin-top:1.1rem;line-height:1.55}
+.fd .agree input{width:1.25rem;height:1.25rem;margin-top:.2rem;flex:none;accent-color:var(--accent-ink)}
+.fd .linkish{background:none;border:0;padding:0;color:var(--accent-ink);font:inherit;text-decoration:underline;cursor:pointer}
+.fd .btn{width:100%;justify-content:center;margin-top:1.3rem;border:0;cursor:pointer;font-size:1.08rem}
+.fd .err{color:#B3261E;font-weight:700;margin-top:.8rem;min-height:1.2em}
+.fd .ok-box{background:#E7F3EA;border:1px solid #9CCFA5;border-radius:12px;padding:1rem 1.1rem;line-height:1.7}
+.fd .small{font-size:.95rem;color:var(--ink-2);margin-top:.9rem;line-height:1.6}
+.fd .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin:.2rem 0 .4rem;white-space:nowrap}
+.fd .price-line b{font-family:var(--num);font-weight:900;font-size:2rem;color:var(--accent-ink)}
+.fd .price-line s{color:var(--ink-2)}
+.terms h4{font-size:1.1rem;margin:1.2rem 0 .3rem}
+.terms p,.terms li{line-height:1.75;color:var(--ink-2)}
+.terms ul{padding-left:1.2rem}
+.pill.play{background:var(--ink);color:#fff;cursor:pointer;border:0}
+.pill.play:hover{background:var(--accent-ink)}
+button.pill.lock{background:transparent;cursor:pointer}
+button.pill.lock:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.member-note{display:none;margin-top:1.2rem;padding:.8rem 1rem;border-radius:12px;background:#E7F3EA;color:#185C2B;font-weight:700}
+.member-note.on{display:block}
+
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -342,6 +377,7 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
       <li><a href="#faq">常見問題</a></li>
     </ul>
     <div class="nav-cta">
+      <button class="btn acct-btn" id="acctBtn" type="button">登入</button>
       <a class="btn btn-primary js-buy" href="#">立即購課</a>
       <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -555,7 +591,7 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
     <div class="faq reveal">
       <details><summary>課程有包含傘繩材料嗎？</summary><p>沒有。本課程為數位影音教學，不包含實體傘繩材料與工具。第一章會介紹傘繩種類與編織工具，幫你選對材料再開始。</p></details>
       <details><summary>完全沒碰過結繩，跟得上嗎？</summary><p>可以。課程從傘繩入門開始，再依序進入五款手環；每款都拆成多段影片，可以隨時暫停、重播，照自己的速度練。</p></details>
-      <details><summary>購買後怎麼上課？</summary><p>購買後即可開始學習，用手機、平板或電腦觀看影音單元。</p></details>
+      <details><summary>購買後怎麼上課？</summary><p>按「立即購課」留下姓名、Email、手機並完成付款，我們確認收款後會寄「開通信」給你（含開通密碼）。之後在本頁右上角按「登入」，輸入 Email 和開通密碼，就能用手機、平板或電腦觀看全部影音單元。同一個帳號同時只能在一台裝置觀看。</p></details>
       <details><summary>做好的手環可以拿來攀岩或救援嗎？</summary><p>不行。傘繩手環是備用繩索的攜帶方式，不是專業攀登、救援或防墜落裝備，請勿用於人體懸吊或高風險承重用途。</p></details>
       <details><summary>有問題可以問誰？</summary><p>歡迎寫信到 rplcons.tw@gmail.com，或來電 0911-494-605 洽詢。</p></details>
     </div>
@@ -591,7 +627,7 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
     <div class="foot">
       <div><h3>結繩領導學苑</h3><p>心中有尺，手中有線，眼裡有光。</p></div>
       <div><h3>聯絡我們</h3><ul><li><a href="mailto:rplcons.tw@gmail.com">rplcons.tw@gmail.com</a></li><li><a href="tel:0911494605">0911-494-605</a></li><li>新北市鶯歌區育英街 33 號（1 樓）</li></ul></div>
-      <div><h3>相關連結</h3><ul><li><a href="https://event.bymyway.com/curated/richrd-tsai/" target="_blank" rel="noopener">講師完整介紹</a></li><li><a href="#faq">常見問題</a></li><li><a href="#curriculum">課程綱要</a></li></ul></div>
+      <div><h3>相關連結</h3><ul><li><a href="https://event.bymyway.com/curated/richrd-tsai/" target="_blank" rel="noopener">講師完整介紹</a></li><li><a href="#faq">常見問題</a></li><li><a href="#curriculum">課程綱要</a></li><li><a href="#" class="js-terms">購買與退款須知・隱私權說明</a></li></ul></div>
     </div>
     <p class="copy">© 2026 結繩領導學苑　本網頁由 TAVA AI 製作</p>
   </div>
@@ -605,63 +641,134 @@ dialog.player::backdrop{background:rgba(6,26,51,.9);backdrop-filter:blur(6px)}
   <div class="player-head"><b id="playerTitle">影片</b><button class="x" id="playerClose" aria-label="關閉影片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="player-box">
     <video id="playerVideo" controls playsinline preload="none" poster="assets/course-cover.webp"></video>
-    <div class="player-empty" id="playerEmpty"><div><h3>影片即將上架</h3><p class="muted">這支影片正在準備中，敬請期待。</p></div></div>
+    <div class="player-empty" id="playerEmpty"><div><h3 id="emptyTitle">影片即將上架</h3><p class="muted" id="emptyText">這支影片正在準備中，敬請期待。</p></div></div>
+  </div>
+</dialog>
+
+<!-- 購課登記 -->
+<dialog class="form-dlg" id="buyDlg" aria-labelledby="buyTitle">
+  <form class="fd" id="buyForm" novalidate>
+    <div class="fd-head"><h3 id="buyTitle">購買線上課程</h3><button type="button" class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="lead">美式傘繩藝術 DIY｜快拆求生手環 線上教學</p>
+    <div class="price-line"><b>NT$ <span class="js-price">1,680</span></b><s>原價 NT$ <span class="js-was">2,880</span></s></div>
+    <div id="buyFields">
+      <label for="bName">姓名</label><input type="text" id="bName" autocomplete="name" required maxlength="40">
+      <label for="bEmail">Email（之後用來登入上課）</label><input type="email" id="bEmail" autocomplete="email" inputmode="email" required>
+      <label for="bPhone">手機</label><input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" required>
+      <label class="agree"><input type="checkbox" id="bAgree"><span>我已閱讀並同意<button type="button" class="linkish js-terms">購買與退款須知</button>，了解本課程為線上數位影音內容，開通後不適用七天猶豫期。</span></label>
+      <p class="err" id="buyErr" role="alert"></p>
+      <button class="btn btn-primary" id="buySubmit" type="submit">下一步：前往付款</button>
+      <p class="small">付款完成、我們確認收款後，會寄「開通信」到你的 Email，裡面有登入用的開通密碼。</p>
+    </div>
+    <div id="buyDone" hidden></div>
+  </form>
+</dialog>
+
+<!-- 學員登入 -->
+<dialog class="form-dlg" id="loginDlg" aria-labelledby="loginTitle">
+  <form class="fd" id="loginForm" novalidate>
+    <div class="fd-head"><h3 id="loginTitle">學員登入</h3><button type="button" class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="loginFields">
+      <p class="lead">用購課時留的 Email，和開通信裡的密碼登入。</p>
+      <label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" inputmode="email" required>
+      <label for="lPw">密碼</label><input type="password" id="lPw" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn btn-primary" type="submit">登入</button>
+      <p class="small">還沒收到開通信，或忘記密碼？請聯絡客服：<a href="tel:0911494605">0911-494-605</a>。<br>同一個帳號同時只能在一台裝置觀看，在新裝置登入時，舊裝置會自動登出。</p>
+    </div>
+    <div id="memberBox" hidden>
+      <p class="lead" id="memberHello"></p>
+      <label for="nPw">改成你自己好記的密碼（至少 6 個字）</label><input type="password" id="nPw" autocomplete="new-password">
+      <p class="err" id="pwErr" role="alert"></p>
+      <button class="btn btn-primary" type="button" id="pwSave">儲存新密碼</button>
+      <button class="btn btn-ghost" type="button" id="logoutBtn" style="color:var(--ink);border-color:var(--line-ink)">登出</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 購買與退款須知 -->
+<dialog class="form-dlg wide" id="termsDlg" aria-labelledby="termsTitle">
+  <div class="fd terms">
+    <div class="fd-head"><h3 id="termsTitle">購買與退款須知・隱私權說明</h3><button type="button" class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h4>一、課程內容</h4>
+    <p>本課程為線上數位影音教學，共 24 堂影片，不包含實體傘繩材料與工具。購買後可於本網站登入觀看，觀看期限不限。</p>
+    <h4>二、付款與開通</h4>
+    <ul><li>付款透過統一金流（PAYUNi）進行，本網站不經手、不保存你的信用卡資料。</li>
+    <li>我們確認收款後，會寄送開通信到你留下的 Email；一般於 1 個工作天內完成。</li>
+    <li>電子發票或收據依付款頁填寫的資料開立。</li></ul>
+    <h4>三、退款規定</h4>
+    <ul><li>依《通訊交易解除權合理例外情事適用準則》，線上數位內容一經提供即不適用七天猶豫期。</li>
+    <li>付款後、課程尚未開通前，可來電或來信申請全額退款。</li>
+    <li>課程開通後，恕不受理退款；如遇影片無法播放等技術問題，請聯絡客服協助處理。</li></ul>
+    <h4>四、帳號使用</h4>
+    <ul><li>帳號僅限購買者本人使用，同一帳號同時只能在一台裝置觀看。</li>
+    <li>課程影片受著作權法保護，禁止錄製、下載、轉載或分享給他人；如經發現，我們得停止該帳號的觀看權限。</li></ul>
+    <h4>五、個人資料</h4>
+    <p>你留下的姓名、Email、手機僅用於課程開通、登入與客服聯繫，不會提供給第三方，也不會用於與本課程無關的行銷。如需查詢或刪除你的資料，請聯絡客服。</p>
+    <h4>六、聯絡客服</h4>
+    <p>結繩領導學苑・電話 0911-494-605・地址：新北市鶯歌區育英街 33 號（1 樓）</p>
   </div>
 </dialog>
 
 <script>
 /* ==================================================================
    課程設定 — 之後只要改這裡就好
-   · 影片：把每一堂的 src 填上影片網址（mp4，或 YouTube 網址也可以）
-   · preview: true  → 未購買也能「試看」
-   · buyUrl：購買按鈕要連去的網址
+   · 影片：放在 event.bymyway.com 自家主機（Mac 本機 ~/course-videos/umbrella-cord），
+     不寫網址在這裡；播放時向 /api/rpl/play/<code> 要一條 4 小時失效的專用網址
+   · preview: true  → 未購買也能「試看」（伺服器 rpl_course.py 的 PREVIEW 也要一致）
+   · video: false   → 這一堂還沒有影片（顯示即將上架）
+   · 購買：按鈕打開購課登記視窗 → /api/rpl/apply → 付款網址由伺服器 rpl_course_config.json 決定
    · saleEndsAt：限時優惠截止時間（例如 "2026-12-31T23:59:59+08:00"），留空就不顯示倒數
    ================================================================== */
+const API = "https://event.bymyway.com";
 const COURSE = {
-  buyUrl: "https://classroo.tw/rpl/courses/CQMMah9X",
   price: 1680,
   originalPrice: 2880,
   saleEndsAt: "",
-  trailer: { title: "課程介紹", src: "" },
+  trailer: { title: "課程介紹", code: "1-1" },
   chapters: [
     { no: "01", title: "美式傘繩介紹", sub: "種類、由來與編織工具", lessons: [
-      { code: "1-1", title: "快拆傘繩求生手環課程介紹", min: 2, preview: true, src: "" },
-      { code: "1-2", title: "傘繩的由來、種類與應用", min: null, preview: true, src: "" },
-      { code: "1-3", title: "傘繩飾品編織工具與材料種類介紹", min: 8, preview: true, src: "" },
+      { code: "1-1", title: "快拆傘繩求生手環課程介紹", min: 2, preview: true },
+      { code: "1-2", title: "傘繩的由來、種類與應用", min: 5, preview: true },
+      { code: "1-3", title: "傘繩飾品編織工具與材料種類介紹", min: 8, preview: true },
     ]},
     { no: "02", title: "單索快拆傘繩求生手環", sub: "單鎖結構的穿繞與固定", lessons: [
-      { code: "2-1", title: "野外與日常應用－營釘結", min: null, src: "" },
-      { code: "2-2", title: "單索快拆求生手環　介紹與應用", min: 6, src: "" },
-      { code: "2-3", title: "單索快拆傘繩求生手環　材料與工具", min: 1, src: "" },
-      { code: "2-4", title: "單索快拆傘繩求生手環　編織技巧（上）", min: 10, src: "" },
-      { code: "2-5", title: "單索快拆傘繩求生手環　編織技巧（下）", min: 5, src: "" },
+      { code: "2-1", title: "野外與日常應用－營釘結", min: 4 },
+      { code: "2-2", title: "單索快拆求生手環　介紹與應用", min: 6 },
+      { code: "2-3", title: "單索快拆傘繩求生手環　材料與工具", min: 1 },
+      { code: "2-4", title: "單索快拆傘繩求生手環　編織技巧（上）", min: 10 },
+      { code: "2-5", title: "單索快拆傘繩求生手環　編織技巧（下）", min: 6 },
     ]},
     { no: "03", title: "拉鍊型麻花快拆求生手環", sub: "麻花紋理、方向與張力控制", lessons: [
-      { code: "3-1", title: "拉鍊型麻花快拆求生手環　編織技巧（上）", min: 2, src: "" },
-      { code: "3-2", title: "拉鍊型麻花快拆求生手環　編織技巧（中）", min: 6, src: "" },
-      { code: "3-3", title: "拉鍊型麻花快拆求生手環　編織技巧（下）", min: 3, src: "" },
+      { code: "3-1", title: "拉鍊型麻花快拆求生手環　編織技巧（上）", min: 2 },
+      { code: "3-2", title: "拉鍊型麻花快拆求生手環　編織技巧（中）", min: 6 },
+      { code: "3-3", title: "拉鍊型麻花快拆求生手環　編織技巧（下）", min: 3 },
+      { code: "3-4", title: "拉鍊型麻花快拆求生手環　野外與日常應用", min: 3 },
     ]},
     { no: "04", title: "複式拉鍊型快拆求生手環", sub: "繩索交錯順序與紋理變化", lessons: [
-      { code: "4-1", title: "複式拉鍊型快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "4-2", title: "複式拉鍊型快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "4-3", title: "複式拉鍊型快拆求生手環　野外與日常應用", min: null, src: "" },
+      { code: "4-1", title: "複式拉鍊型快拆求生手環　編織技巧（上）", min: 3 },
+      { code: "4-2", title: "複式拉鍊型快拆求生手環　編織技巧（中）", min: 13 },
+      { code: "4-3", title: "複式拉鍊型快拆求生手環　編織技巧（下）", min: 5 },
+      { code: "4-4", title: "複式拉鍊型快拆求生手環　野外與日常應用", min: 2 },
     ]},
     { no: "05", title: "戰斧快拆求生手環", sub: "編織順序、固定與拆解技巧", lessons: [
-      { code: "5-1", title: "戰斧快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "5-2", title: "戰斧快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "5-3", title: "戰斧快拆求生手環　野外與日常應用", min: null, src: "" },
+      { code: "5-1", title: "戰斧快拆求生手環　編織技巧（一）", min: 2 },
+      { code: "5-2", title: "戰斧快拆求生手環　編織技巧（二）", min: 13 },
+      { code: "5-3", title: "戰斧快拆求生手環　編織技巧（三）", min: 5 },
+      { code: "5-4", title: "戰斧快拆求生手環　野外與日常應用", min: 4 },
     ]},
     { no: "06", title: "布萊溫快拆求生手環", sub: "繩結組合、鬆緊調整與完成技巧", lessons: [
-      { code: "6-1", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "6-2", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "6-3", title: "布萊溫快拆求生手環　編織技巧", min: null, src: "" },
-      { code: "6-4", title: "布萊溫快拆求生手環　野外與日常應用", min: null, src: "" },
+      { code: "6-1", title: "布萊溫快拆求生手環　編織技巧（一）", min: 2 },
+      { code: "6-2", title: "布萊溫快拆求生手環　編織技巧（二）", min: 9 },
+      { code: "6-3", title: "布萊溫快拆求生手環　編織技巧（三）", min: 4 },
+      { code: "6-4", title: "布萊溫快拆求生手環　野外與日常應用", min: 3 },
     ]},
     { no: "★", title: "曜董傘繩作品集", sub: "五十年手感的作品與細節", bonus: true, lessons: [
-      { code: "★", title: "曜董傘繩作品集", min: null, src: "" },
+      { code: "★", title: "曜董傘繩作品集", min: null, video: false },
     ]},
   ]
 };
+let ME = { logged_in: false, name: "", must_change: false };
 
 /* ---------- helpers ---------- */
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -677,7 +784,6 @@ const ICON = {
 $$(".js-price").forEach(e => e.textContent = fmt(COURSE.price));
 $$(".js-was").forEach(e => e.textContent = fmt(COURSE.originalPrice));
 $$(".js-off").forEach(e => e.textContent = (Math.round(COURSE.price / COURSE.originalPrice * 100) / 10) + " 折");
-$$(".js-buy").forEach(a => { a.href = COURSE.buyUrl; a.target = "_blank"; a.rel = "noopener"; });
 
 /* ---------- curriculum render ---------- */
 const lessonsAll = COURSE.chapters.filter(c => !c.bonus).flatMap(c => c.lessons);
@@ -685,50 +791,133 @@ $("#sumChap").textContent = COURSE.chapters.length;
 $("#sumLesson").textContent = lessonsAll.length;
 $(".js-lesson-count").dataset.count = lessonsAll.length;
 const chapList = $("#chapters");
-COURSE.chapters.forEach((c, ci) => {
-  const total = c.lessons.reduce((s, l) => s + (l.min || 0), 0);
-  const li = document.createElement("li");
-  li.className = "chap" + (ci === 0 ? " open" : "") + (c.bonus ? " bonus" : "");
-  const id = "chap-" + ci;
-  li.innerHTML = `
-    <button aria-expanded="${ci===0}" aria-controls="${id}">
-      <span class="no">${c.no}</span>
-      <span class="t">${c.bonus ? "加碼" : "第" + "一二三四五六七八九"[ci] + "章"}　${c.title}
-        <span class="meta">${c.sub}・${c.lessons.length} 個單元${total ? "・約 " + total + " 分" : ""}</span></span>
-      <span class="chev" aria-hidden="true">${ICON.plus}</span>
-    </button>
-    <div class="lessons" id="${id}"><ol>${c.lessons.map((l, li2) => {
-      let act;
-      if (l.preview) act = `<button class="pill preview" data-ch="${ci}" data-ls="${li2}">${ICON.play}試看</button>`;
-      else act = `<span class="pill lock">${ICON.lock}購課後觀看</span>`;
-      return `<li class="lesson"><span class="code">${l.code}</span><span class="lt">${l.title}${l.min ? `<small>影片・${l.min} 分</small>` : ""}</span>${act}</li>`;
-    }).join("")}</ol></div>`;
-  chapList.appendChild(li);
-});
+function renderCurri() {
+  const opened = new Set($$(".chap.open", chapList).map(li => li.dataset.ci));
+  chapList.innerHTML = "";
+  COURSE.chapters.forEach((c, ci) => {
+    const total = c.lessons.reduce((s, l) => s + (l.min || 0), 0);
+    const li = document.createElement("li");
+    const isOpen = opened.size ? opened.has(String(ci)) : ci === 0;
+    li.className = "chap" + (isOpen ? " open" : "") + (c.bonus ? " bonus" : "");
+    li.dataset.ci = ci;
+    const id = "chap-" + ci;
+    li.innerHTML = `
+      <button aria-expanded="${isOpen}" aria-controls="${id}">
+        <span class="no">${c.no}</span>
+        <span class="t">${c.bonus ? "加碼" : "第" + "一二三四五六七八九"[ci] + "章"}　${c.title}
+          <span class="meta">${c.sub}・${c.lessons.length} 個單元${total ? "・約 " + total + " 分" : ""}</span></span>
+        <span class="chev" aria-hidden="true">${ICON.plus}</span>
+      </button>
+      <div class="lessons" id="${id}"><ol>${c.lessons.map((l, li2) => {
+        let act;
+        if (l.video === false) act = `<span class="pill soon">即將上架</span>`;
+        else if (ME.logged_in) act = `<button class="pill play" data-ch="${ci}" data-ls="${li2}">${ICON.play}觀看</button>`;
+        else if (l.preview) act = `<button class="pill preview" data-ch="${ci}" data-ls="${li2}">${ICON.play}試看</button>`;
+        else act = `<button class="pill lock" data-buy>${ICON.lock}購課後觀看</button>`;
+        return `<li class="lesson"><span class="code">${l.code}</span><span class="lt">${l.title}${l.min ? `<small>影片・${l.min} 分</small>` : ""}</span>${act}</li>`;
+      }).join("")}</ol></div>`;
+    chapList.appendChild(li);
+  });
+}
+renderCurri();
 chapList.addEventListener("click", e => {
   const btn = e.target.closest(".chap>button");
   if (btn) { const ch = btn.parentElement; const o = ch.classList.toggle("open"); btn.setAttribute("aria-expanded", o); return; }
+  if (e.target.closest("[data-buy]")) { openBuy(); return; }
   const pv = e.target.closest("[data-ls]");
-  if (pv) { const l = COURSE.chapters[pv.dataset.ch].lessons[pv.dataset.ls]; openPlayer(l.code + "　" + l.title, l.src); }
+  if (pv) { const l = COURSE.chapters[pv.dataset.ch].lessons[pv.dataset.ls]; openPlayer(l.code + "　" + l.title, l.code); }
 });
 
-/* ---------- player ---------- */
+/* ---------- player：影片網址每次向伺服器要（4 小時失效）---------- */
 const dlg = $("#player"), vid = $("#playerVideo"), empty = $("#playerEmpty");
-function openPlayer(title, src) {
+vid.setAttribute("controlsList", "nodownload noremoteplayback");
+vid.setAttribute("disablePictureInPicture", "");
+vid.addEventListener("contextmenu", e => e.preventDefault());
+function showEmpty(title, text) { $("#emptyTitle").textContent = title; $("#emptyText").textContent = text; empty.style.display = "grid"; }
+async function openPlayer(title, code) {
   $("#playerTitle").textContent = title;
-  const box = $(".player-box"); box.querySelector("iframe")?.remove();
-  vid.removeAttribute("src"); vid.style.display = "none"; empty.style.display = "none";
-  const yt = src && src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
-  if (!src) empty.style.display = "grid";
-  else if (yt) { const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`; f.allow = "autoplay; encrypted-media; fullscreen"; f.allowFullscreen = true; f.title = title; f.style.cssText = "width:100%;aspect-ratio:16/9;border:0;display:block"; box.prepend(f); }
-  else { vid.src = src; vid.style.display = "block"; vid.play().catch(()=>{}); }
+  vid.pause(); vid.removeAttribute("src"); vid.load(); vid.style.display = "none"; empty.style.display = "none";
   dlg.showModal();
+  try {
+    const r = await fetch(`${API}/api/rpl/play/${encodeURIComponent(code)}`, { credentials: "include", cache: "no-store" });
+    const d = await r.json();
+    if (d.ok) { vid.src = API + d.url; vid.style.display = "block"; vid.play().catch(() => {}); }
+    else if (d.error === "login") { closePlayer(); ME.logged_in = false; renderCurri(); refreshAcct(); openBuy(); }
+    else showEmpty("影片即將上架", d.error || "這支影片正在準備中，敬請期待。");
+  } catch (_) { showEmpty("暫時無法播放", "網路連線不穩，請稍後再試一次。"); }
 }
-function closePlayer(){ vid.pause(); $(".player-box iframe")?.remove(); dlg.close(); }
+function closePlayer(){ vid.pause(); vid.removeAttribute("src"); vid.load(); if (dlg.open) dlg.close(); }
 $("#playerClose").onclick = closePlayer;
 dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
-dlg.addEventListener("cancel", () => { vid.pause(); $(".player-box iframe")?.remove(); });
-$$('[data-play="trailer"]').forEach(b => b.onclick = () => openPlayer(COURSE.trailer.title, COURSE.trailer.src));
+dlg.addEventListener("cancel", () => { vid.pause(); });
+$$('[data-play="trailer"]').forEach(b => b.onclick = () => openPlayer(COURSE.trailer.title, COURSE.trailer.code));
+
+/* ---------- 購課登記／登入／須知 ---------- */
+const buyDlg = $("#buyDlg"), loginDlg = $("#loginDlg"), termsDlg = $("#termsDlg");
+$$("dialog.form-dlg").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+});
+async function postJSON(path, body) {
+  const r = await fetch(API + path, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let d = {}; try { d = await r.json(); } catch (_) {}
+  return d;
+}
+function openBuy() {
+  if (ME.logged_in) { openLogin(); return; }
+  $("#buyFields").hidden = false; $("#buyDone").hidden = true; $("#buyErr").textContent = "";
+  buyDlg.showModal();
+}
+$$(".js-buy").forEach(a => { a.href = "#buy"; a.addEventListener("click", e => { e.preventDefault(); openBuy(); }); });
+$$(".js-terms").forEach(a => a.addEventListener("click", e => { e.preventDefault(); termsDlg.showModal(); }));
+$("#buyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("#buyErr"), btn = $("#buySubmit");
+  const body = { name: $("#bName").value.trim(), email: $("#bEmail").value.trim(), phone: $("#bPhone").value.trim(), agree: $("#bAgree").checked };
+  if (!body.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email) || body.phone.replace(/\D/g, "").length < 8) { err.textContent = "請填寫姓名、正確的 Email 與手機號碼"; return; }
+  if (!body.agree) { err.textContent = "請先勾選同意購買與退款須知"; return; }
+  btn.disabled = true; btn.textContent = "送出中…"; err.textContent = "";
+  try {
+    const d = await postJSON("/api/rpl/apply", body);
+    if (!d.ok) { err.textContent = d.error || "送出失敗，請稍後再試"; return; }
+    if (d.already) { buyDlg.close(); $("#lEmail").value = body.email; openLogin(); return; }
+    if (d.pay_url) { location.href = d.pay_url; return; }
+    $("#buyFields").hidden = true;
+    const done = $("#buyDone"); done.hidden = false;
+    done.innerHTML = `<div class="ok-box"><b>已收到你的購課登記！</b><br>我們會在 1 個工作天內用電話或 Email 聯絡你完成付款，確認收款後寄出開通信。<br>想更快開始，也可以直接來電 <a href="tel:0911494605">0911-494-605</a>。</div>`;
+  } catch (_) { err.textContent = "網路連線不穩，請稍後再試"; }
+  finally { btn.disabled = false; btn.textContent = "下一步：前往付款"; }
+});
+function refreshAcct() {
+  const b = $("#acctBtn");
+  b.textContent = ME.logged_in ? "會員" : "登入";
+  $$(".member-note").forEach(n => n.classList.toggle("on", ME.logged_in));
+}
+function openLogin() {
+  $("#loginErr").textContent = ""; $("#pwErr").textContent = "";
+  $("#loginFields").hidden = ME.logged_in; $("#memberBox").hidden = !ME.logged_in;
+  if (ME.logged_in) $("#memberHello").textContent = `${ME.name} 你好，你已開通全部課程。` + (ME.must_change ? "建議把開通密碼改成你自己好記的密碼：" : "");
+  loginDlg.showModal();
+}
+$("#acctBtn").addEventListener("click", openLogin);
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = await postJSON("/api/rpl/login", { email: $("#lEmail").value.trim(), password: $("#lPw").value });
+  if (!d.ok) { $("#loginErr").textContent = d.error || "登入失敗，請再試一次"; return; }
+  ME = { logged_in: true, name: d.name, must_change: d.must_change };
+  $("#lPw").value = ""; renderCurri(); refreshAcct();
+  if (d.must_change) openLogin(); else { loginDlg.close(); document.getElementById("curriculum").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+});
+$("#pwSave").addEventListener("click", async () => {
+  const d = await postJSON("/api/rpl/password", { new: $("#nPw").value });
+  if (!d.ok) { $("#pwErr").textContent = d.error || "儲存失敗"; return; }
+  ME.must_change = false; $("#nPw").value = ""; loginDlg.close();
+});
+$("#logoutBtn").addEventListener("click", async () => {
+  await postJSON("/api/rpl/logout", {});
+  ME = { logged_in: false, name: "", must_change: false }; renderCurri(); refreshAcct(); loginDlg.close();
+});
+fetch(API + "/api/rpl/me", { credentials: "include", cache: "no-store" })
+  .then(r => r.json()).then(d => { if (d.logged_in) { ME = d; renderCurri(); refreshAcct(); } }).catch(() => {});
 
 /* ---------- nav ---------- */
 const nav = $("#nav"), menuBtn = $("#menuBtn"), links = $("#navLinks");
