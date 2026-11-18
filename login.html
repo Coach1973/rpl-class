@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>學員登入｜傘繩線上課程</title>
+<style>
+body{margin:0;background:#FFF8EC;color:#0A2240;font-family:-apple-system,"Noto Sans TC",sans-serif;font-size:18px}
+main{max-width:440px;margin:8vh auto;background:#fff;padding:28px 24px;border-radius:18px;box-shadow:0 10px 40px -20px rgba(10,34,64,.4)}
+h1{font-size:1.5rem;margin:0 0 6px}p{line-height:1.6}label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:13px;border:1.5px solid rgba(10,34,64,.3);border-radius:10px;background:#fff;color:#0A2240}
+button{width:100%;margin-top:22px;font:inherit;font-weight:700;padding:14px;border:0;border-radius:999px;background:#0A2240;color:#fff;cursor:pointer}
+.err{color:#B3261E;font-weight:700;min-height:1.4em;margin:12px 0 0}.small{font-size:.9rem;color:#3B5476}a{color:#0A2240}
+</style>
+</head>
+<body>
+<main>
+<h1>學員登入</h1>
+<p>用購課時留的 Email，和開通信裡的密碼登入。</p>
+<form id="f">
+<label for="e">Email</label><input id="e" type="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" required>
+<p class="err" id="err" role="alert"></p>
+<button type="submit">登入</button>
+</form>
+<p class="small"><a href="./">← 回課程頁</a>　還沒收到開通信或忘記密碼？請聯絡客服 <a href="tel:0911494605">0911-494-605</a> 或<a href="https://lin.ee/VQ5M7Ns">官方LINE</a>。</p>
+</main>
+<script>
+const API = "https://event.bymyway.com";
+const q = new URLSearchParams(location.search).get("e"); if (q) document.getElementById("e").value = q;
+document.getElementById("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const err = document.getElementById("err"); err.textContent = "";
+  try {
+    const r = await fetch(API + "/api/rpl/login", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: document.getElementById("e").value.trim(), password: document.getElementById("p").value }) });
+    const d = await r.json();
+    if (!d.ok) { err.textContent = d.error || "登入失敗，請再試一次"; return; }
+    location.href = "./#curriculum";
+  } catch (_) { err.textContent = "網路連線不穩，請稍後再試"; }
+});
+</script>
+</body>
+</html>
